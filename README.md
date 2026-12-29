@@ -32,6 +32,10 @@ This repository proves unconditional results for squares `N = a^2` at `k = 2` (a
 - `Erdos686PrimePowSquares.lean`:
   - `erdos686_prime_pow_square_k2_no_sol`: independent proof that no prime-power square `(p^r)^2` (`p` prime, `r >= 1`) has a `k = 2` solution.
   - `erdos686_prime_pow_square_k4_no_sol`: unconditional proof that no prime-power square `(p^r)^2` (`p` prime, `r >= 1`) has a `k = 4` solution (`4, 9, 16, 25, 49, 64, 81, 121, 169, 256, ...`).
+- `Erdos686OddSquares.lean`:
+  - `erdos686_odd_square_k2_family`: infinite odd-square family at `k = 2`: for all `n : Nat`, `u = 2*n + 3`, `t = 4*u^2 - 1` (`35, 99, 195, 323, ...`, always odd), `m = (u*(4*u^2 - 3) - 3) / 2 >= n + 2`, `t^2 * prod2 n = prod2 m`.
+  - `erdos686_odd_square_k2_infinite`: for every `M`, there exists odd `t > M` and `n, m` with `n + 2 <= m` and `t^2 * prod2 n = prod2 m`.
+  - `erdos686_witness_1225`: `35^2 * (1 * 2) = 49 * 50`.
 
 ## Proof Outline
 
@@ -45,6 +49,7 @@ Toolchain: Lean `4.37.1`.
 lean -DautoImplicit=false Erdos686.lean
 lean -DautoImplicit=false Erdos686Squares.lean
 lean -DautoImplicit=false Erdos686PrimePowSquares.lean
+lean -DautoImplicit=false Erdos686OddSquares.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
@@ -67,6 +72,9 @@ Axiom audit output:
 - `Erdos686Squares.erdos686_twentyfive_k4_no_sol`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos686PrimePowSquares.erdos686_prime_pow_square_k2_no_sol`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos686PrimePowSquares.erdos686_prime_pow_square_k4_no_sol`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686OddSquares.erdos686_odd_square_k2_family`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686OddSquares.erdos686_odd_square_k2_infinite`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686OddSquares.erdos686_witness_1225`: no axioms
 
 No `sorry`, no `native_decide`, no custom axioms, no Mathlib, and no warnings.
 
