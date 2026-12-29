@@ -22,6 +22,17 @@ This repository proves unconditional results for squares `N = a^2` at `k = 2` (a
   - `erdos686_k2_four_t_add_two`: explicit infinite positive family at `k = 2`: for all `t >= 1`, `N = (4*t + 2)^2` is achieved with `n = t - 1` and `m = 4*t^2 + 4*t - 1 >= n + 2`.
   - `erdos686_witness_9`, `erdos686_witness_16`, `erdos686_witness_36`, `erdos686_witness_100`: exact constructive witnesses for `9` (`k = 3`), `16` (`k = 3`), `36` (`k = 2`), and `100` (`k = 2`).
 
+- `Erdos686Squares.lean`:
+  - `erdos686_square_k2_bound`: for all `t >= 2`, `t^2 * prod2 n = prod2 m` implies `2 * (2*n + 3) <= t`.
+  - `erdos686_square_k2_no_sol_le5`: no `k = 2` solution for any square `t^2` with `2 <= t <= 5` (`N = 4, 9, 16, 25`).
+  - `erdos686_square_k2_family`: sharp infinite family `(4*n + 6)^2` at `k = 2` (`m = (2*n + 3)^2 - 2 >= n + 2`).
+  - `erdos686_square_k4_bound`: for all `t >= 2`, `t^2 * prod4 n = prod4 m` implies `2 * (n^2 + 5*n + 5) <= t` (via `prod4 n + 1 = (n^2 + 5*n + 5)^2`).
+  - `erdos686_square_k4_no_sol_le9`: no `k = 4` solution for any square `t^2` with `2 <= t <= 9` (`N = 4, 9, 16, 25, 36, 49, 64, 81`).
+  - Corollaries: `erdos686_four_k4_no_sol`, `erdos686_twentyfive_k2_no_sol`, `erdos686_twentyfive_k4_no_sol`.
+- `Erdos686PrimePowSquares.lean`:
+  - `erdos686_prime_pow_square_k2_no_sol`: independent proof that no prime-power square `(p^r)^2` (`p` prime, `r >= 1`) has a `k = 2` solution.
+  - `erdos686_prime_pow_square_k4_no_sol`: unconditional proof that no prime-power square `(p^r)^2` (`p` prime, `r >= 1`) has a `k = 4` solution (`4, 9, 16, 25, 49, 64, 81, 121, 169, 256, ...`).
+
 ## Proof Outline
 
 Setting `a = p^r`, `A = a * (2n + 3)`, and `B = 2m + 3`, the equation `a^2 * (n + 1)(n + 2) = (m + 1)(m + 2)` becomes `A^2 - B^2 = a^2 - 1`. Letting `u = A - B` and `v = A + B`, we have `u * v = a^2 - 1`, `1 <= u < a`, and `u + v = 2 * a * (2n + 3)`. Elementary coprimality (separating odd primes `p >= 3` and `p = 2`) forces `a | u - 1` or `a | u + 1`, leaving only `u = 1` (`2 * (2n + 3) = a`, impossible) and `u = a - 1` (`2n + 3 = 1`, impossible).
@@ -32,6 +43,8 @@ Toolchain: Lean `4.37.1`.
 
 ```sh
 lean -DautoImplicit=false Erdos686.lean
+lean -DautoImplicit=false Erdos686Squares.lean
+lean -DautoImplicit=false Erdos686PrimePowSquares.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
@@ -44,6 +57,16 @@ Axiom audit output:
 - `Erdos686.erdos686_witness_16`: no axioms
 - `Erdos686.erdos686_witness_36`: no axioms
 - `Erdos686.erdos686_witness_100`: no axioms
+- `Erdos686Squares.erdos686_square_k2_bound`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686Squares.erdos686_square_k2_no_sol_le5`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686Squares.erdos686_square_k2_family`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686Squares.erdos686_square_k4_bound`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686Squares.erdos686_square_k4_no_sol_le9`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686Squares.erdos686_four_k4_no_sol`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686Squares.erdos686_twentyfive_k2_no_sol`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686Squares.erdos686_twentyfive_k4_no_sol`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686PrimePowSquares.erdos686_prime_pow_square_k2_no_sol`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686PrimePowSquares.erdos686_prime_pow_square_k4_no_sol`: `[propext, Classical.choice, Quot.sound]`
 
 No `sorry`, no `native_decide`, no custom axioms, no Mathlib, and no warnings.
 
