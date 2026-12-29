@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # erdos-686-lean
 
 Standalone zero-Mathlib Lean 4.37.1 formalizations for Erdos Problem #686 (representing integers as ratios of equal-length blocks of consecutive integers).
