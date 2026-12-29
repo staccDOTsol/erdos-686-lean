@@ -36,6 +36,12 @@ This repository proves unconditional results for squares `N = a^2` at `k = 2` (a
   - `erdos686_odd_square_k2_family`: infinite odd-square family at `k = 2`: for all `n : Nat`, `u = 2*n + 3`, `t = 4*u^2 - 1` (`35, 99, 195, 323, ...`, always odd), `m = (u*(4*u^2 - 3) - 3) / 2 >= n + 2`, `t^2 * prod2 n = prod2 m`.
   - `erdos686_odd_square_k2_infinite`: for every `M`, there exists odd `t > M` and `n, m` with `n + 2 <= m` and `t^2 * prod2 n = prod2 m`.
   - `erdos686_witness_1225`: `35^2 * (1 * 2) = 49 * 50`.
+- `Erdos686GeneralBounds.lean`:
+  - `erdos686_general_lower_bound`: for all `N, k, n, m`, `n + k <= m /\ N * prod k n = prod k m` implies `(n + 2 * k)^k <= N * (n + k)^k`.
+  - `erdos686_four_no_sol_n_le_k`: for all `k >= 4`, `n <= k`, `m >= n + k`: `4 * prod k n != prod k m`.
+  - `erdos686_four_no_sol_n0`: for all `k >= 2`, `m >= k`: `4 * prod k 0 != prod k m`.
+  - `erdos686_no_adj_prime_in_interval`: for all `N, k, n`, `N * prod k n = prod k (n + k)` implies every prime `p in (n + k, n + 2 * k]` divides `N`.
+  - `erdos686_pow2_no_adj_odd_prime`: corollary for `N = 2^a` (no odd prime in `(n + k, n + 2 * k]`).
 
 ## Proof Outline
 
@@ -50,6 +56,7 @@ lean -DautoImplicit=false Erdos686.lean
 lean -DautoImplicit=false Erdos686Squares.lean
 lean -DautoImplicit=false Erdos686PrimePowSquares.lean
 lean -DautoImplicit=false Erdos686OddSquares.lean
+lean -DautoImplicit=false Erdos686GeneralBounds.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
@@ -75,6 +82,11 @@ Axiom audit output:
 - `Erdos686OddSquares.erdos686_odd_square_k2_family`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos686OddSquares.erdos686_odd_square_k2_infinite`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos686OddSquares.erdos686_witness_1225`: no axioms
+- `Erdos686GeneralBounds.erdos686_general_lower_bound`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686GeneralBounds.erdos686_four_no_sol_n_le_k`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686GeneralBounds.erdos686_four_no_sol_n0`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686GeneralBounds.erdos686_no_adj_prime_in_interval`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos686GeneralBounds.erdos686_pow2_no_adj_odd_prime`: `[propext, Classical.choice, Quot.sound]`
 
 No `sorry`, no `native_decide`, no custom axioms, no Mathlib, and no warnings.
 
